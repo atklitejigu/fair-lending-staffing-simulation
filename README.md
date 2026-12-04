@@ -44,6 +44,7 @@ All set in `src/config.py` and tested in the sensitivity analysis.
 
 Download the data into `data/raw/`:
 
+    mkdir -p data/raw
     curl -L --compressed -o data/raw/hmda_va_2025.csv "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=VA&years=2025&actions_taken=1,3&loan_purposes=1"
     curl -L -o data/raw/filers_va_2025.json "https://ffiec.cfpb.gov/v2/data-browser-api/view/filers?years=2025&states=VA"
 

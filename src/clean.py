@@ -1,5 +1,6 @@
 """Step 2: clean 2025 Virginia HMDA home purchase records."""
 import json
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
@@ -51,6 +52,7 @@ def clean(path_csv=RAW_CSV, path_filers=RAW_FILERS):
 
 if __name__ == "__main__":
     df = clean()
+    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(OUT)
     print(f"lenders: {df['lei'].nunique():,}  denial rate: {df['denied'].mean():.3f}")
     print(df["group"].value_counts())

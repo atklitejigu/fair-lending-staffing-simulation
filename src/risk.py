@@ -3,6 +3,8 @@
 Public HMDA has no credit scores, so these are screening scores for
 prioritizing review, not findings of discrimination.
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
@@ -54,6 +56,7 @@ def lender_scores(df, min_each=30, n_boot=500, seed=0):
 if __name__ == "__main__":
     df = fit_expected(pd.read_parquet(IN))
     s = lender_scores(df)
+    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
     s.to_csv(OUT, index=False)
     print(f"\nlenders scored: {len(s)}  flagged: {s['flagged'].sum()}")
     print(s.head(10)[["name", "n_apps", "gap", "gap_lo", "gap_hi", "flagged"]].round(3).to_string(index=False))
