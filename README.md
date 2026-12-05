@@ -1,4 +1,4 @@
-# Allocating Fair Lending Examiners: Simulation and Optimization with HMDA Data
+# Staffing Fair Lending Reviews: How Much Risk Can a Limited Team Cover?
 
 A regulator has a limited examiner workforce and more lenders to review than it can cover in a year. This project scores Virginia mortgage lenders for fair lending review using 2025 public HMDA data, then uses simulation and optimization to ask how much risk different staffing levels and assignment rules can cover.
 
